@@ -1,0 +1,37 @@
+/* CAR ROMAN — design tokens v3 (direcție sobră: bleumarin + galben, inspirată de carprogresulcfr.ro) */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root{
+  --navy-950:#0F2142;   /* text titluri */
+  --navy-900:#1B3566;   /* hero, benzi, card evidențiat */
+  --navy-800:#24427A;
+  --navy-100:#E8EEF7;   /* badge-uri numerotate, PDF */
+  --yellow:#C9D4E6;     /* accent: CTA principal, cifre în hero — doar pe navy sau cu text navy */
+  --yellow-600:#1B3566;
+  --bg:#FFFFFF;
+  --bg-soft:#F4F6FA;    /* secțiuni alternante */
+  --line:#E3E8F0;
+  --ink:#16233B;        /* 15.2:1 pe alb */
+  --ink-soft:#4F5D73;   /* 6.6:1 */
+  --ink-on-navy:#C9D4E6;
+  --ok:#1E7B4A;
+  --warn:#8A5A00;
+  --focus:#2563EB;
+
+  --font-head:'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:'DM Sans', system-ui, sans-serif;
+  --fs-base:1.125rem;  /* 18px */
+  --fs-sm:1rem;
+  --fs-lg:1.3rem;
+  --fs-h3:1.4rem;
+  --fs-h2:clamp(1.9rem,1.5rem + 1.6vw,2.75rem);
+  --fs-h1:clamp(2.4rem,1.6rem + 3.4vw,4.4rem);
+  --lh:1.65;
+
+  --s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2rem;--s5:4.5rem;--s6:6.5rem;
+  --r:20px;--r-sm:12px;
+  --tap:48px;
+  --maxw:1180px;
+  --shadow:0 1px 2px rgba(15,33,66,.04),0 12px 32px rgba(15,33,66,.06);
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

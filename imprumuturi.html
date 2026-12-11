@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Împrumuturi și calculator — C.A.R. ROMAN Brașov</title>
+<link rel="stylesheet" href="tokens.css?v=1796947310"><link rel="stylesheet" href="site.css?v=1796947310">
+</head>
+<body>
+<main id="continut">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Fir de navigare"><a href="index.html">Acasă</a> / Împrumuturi</nav>
+  <h1>Împrumuturi</h1>
+  <p class="lead">Fără comisioane. Dobânda se calculează la soldul rămas, iar rambursarea anticipată nu are costuri.</p>
+</div></section>
+<div class="tabs-bar"><div class="wrap"><div class="track-nav"><a href="#calculator">Calculator</a><a href="#cerere">Cerere online</a><a href="#grila">Dobânzi</a><a href="#tipuri">Tipuri</a><a href="#conditii">Condiții</a><a href="#plati">Plăți</a><a href="#facilitati">Facilități</a><a href="#restante">Întârzieri</a></div></div></div>
+
+<section class="section calc-section" id="calculator"><div class="wrap split top">
+  <div>
+    <span class="eyebrow">Calculator</span>
+    <h2>Calculați rata lunară</h2>
+    <p class="lead">Alegeți tipul de împrumut, suma și numărul de rate. Calculatorul afișează rata lunară, dobânda totală și suma de restituit.</p>
+    <div class="honest"><b>Important:</b> rata lunară nu poate depăși 33% din venitul net (30% pentru împrumutul online). Dacă rata este prea mare, alegeți mai multe rate sau un coplătitor.</div>
+    <p class="small muted" style="margin-top:1.2rem">Dobânda se calculează pe zile, între două plăți. Rezultatul este orientativ; suma exactă apare în graficul de rambursare primit la semnare.</p>
+  </div>
+  <div class="panel" data-calc="traditional" style="box-shadow:var(--shadow);border:1px solid var(--line)"></div>
+</div></section>
+
+<section class="section soft" id="cerere"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Cerere online</span><h2>Cerere de împrumut online</h2></div></div>
+  <form class="card" id="cerere" novalidate>
+    <h2 class="f-step">1. Date personale</h2>
+    <div class="field"><label for="n">Nume și prenume</label><input id="n" type="text" autocomplete="name" required></div>
+    <div class="row-f"><div class="field"><label for="loc">Localitatea de domiciliu</label><input id="loc" type="text" required></div><div class="field"><label for="jud">Județul</label><input id="jud" type="text" required></div></div>
+    <div class="row-f"><div class="field"><label for="str">Strada</label><input id="str" type="text" required></div><div class="field"><label for="nr">Nr.</label><input id="nr" type="text" required></div></div>
+    <div class="row-f r3"><div class="field"><label for="bl">Bl.</label><input id="bl"></div><div class="field"><label for="sc">Sc.</label><input id="sc"></div><div class="field"><label for="ap">Ap.</label><input id="ap"></div></div>
+    <div class="row-f"><div class="field"><label for="dn">Data nașterii</label><input id="dn" type="date" required></div><div class="field"><label for="ln">Locul nașterii (localitate, județ)</label><input id="ln" type="text" required></div></div>
+    <div class="row-f"><div class="field"><label for="ta">Prenumele tatălui</label><input id="ta" type="text" required></div><div class="field"><label for="ma">Prenumele mamei</label><input id="ma" type="text" required></div></div>
+    <div class="field"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" required></div>
+    <h2 class="f-step">2. Loc de muncă</h2>
+    <div class="field"><label for="ang">Angajat la</label><input id="ang" type="text" required></div>
+    <div class="row-f"><div class="field"><label for="fn">Funcția</label><input id="fn" type="text" required></div><div class="field"><label for="dang">Din data de</label><input id="dang" type="date" required></div></div>
+    <h2 class="f-step">3. Împrumutul</h2>
+    <div class="row-f"><div class="field"><label for="s">Suma solicitată (lei)</label><input id="s" type="number" inputmode="numeric" min="300" step="50" required></div><div class="field"><label for="r">Număr de rate lunare</label><input id="r" type="number" inputmode="numeric" min="1" max="60" required></div></div>
+    <div class="field"><label for="d">Destinația împrumutului</label><select id="d" required><option value="" disabled selected>Alegeți destinația</option><option>Necesități curente</option><option>Bunuri de uz casnic</option><option>Achiziție/Amenajare locuință</option><option>Achiziție/Reparație auto</option><option>Educație, taxe școlare</option><option>Sănătate</option><option>Vacanță, sărbători</option><option>Evenimente</option><option>Verde (echipamente ECO)</option><option>Dezvoltare afacere</option><option>Agricultură</option></select></div>
+    <p class="hint">Vă rugăm să nu completați CNP-ul sau datele din actul de identitate. Acestea se confirmă la contactul cu angajatul CAR.</p>
+    <h2 class="f-step">4. Declarații și semnătură</h2>
+    <label class="check-row"><input type="checkbox" required><span>Declar că toate datele de mai sus sunt reale. Sunt de acord ca C.A.R. ROMAN Brașov să obțină și să transmită datele mele personale în condițiile legii și garantez împrumutul cu Fondul Social propriu (<a href="documente/Cerere-Imprumut-Online.pdf">textul complet al cererii</a>).</span></label>
+    <label class="check-row"><input type="checkbox" required><span>Sunt de acord ca, la o întârziere a ratelor de peste 60 de zile, soldul împrumutului și dobânda să fie recuperate din Fondul Social (Legea 122/1996).</span></label>
+    <div class="field"><label>Semnătura</label>
+      <canvas id="sig" class="sig-pad" aria-label="Zonă pentru semnătură"></canvas>
+      <button type="button" class="btn btn-outline sig-clear" id="sig-clear">Șterge semnătura</button>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="website">Nu completați</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="check-row"><input type="checkbox" id="ok" required><span>Sunt de acord cu prelucrarea datelor personale (<a href="documente/Procedura-Date-Personale-Extras.pdf">GDPR</a>).</span></label>
+    <button class="btn btn-navy" style="width:100%">Semnez și trimit cererea</button>
+    <p class="hint">Cererea semnată ajunge la imprumut.online@car-roman-brasov.ro. Un angajat CAR vă va contacta telefonic pentru pașii următori.</p>
+    <p class="hint" id="err" role="alert" hidden></p>
+    <p role="status" id="done" hidden>Cererea a fost pregătită.</p>
+  </form>
+</div></section>
+
+<section class="section soft" id="grila"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Dobânzi</span><h2>Grila de dobânzi</h2></div><span class="muted small">Pentru împrumuturile acordate după 01.12.2026</span></div>
+  <div class="table-scroll"><table class="rates">
+    <thead><tr><th scope="col">Tip</th><th scope="col">Sumă</th><th scope="col">Dobândă pe an</th><th scope="col">DAE*</th><th scope="col">Rate</th></tr></thead>
+    <tbody>
+      <tr class="grp"><th colspan="5">Tradițional (până la 5 × fondul social)</th></tr>
+      <tr><td data-h="Tip">Treapta 1</td><td data-h="Sumă">600 – 10.000 lei</td><td data-h="Dobândă" class="big">15%</td><td data-h="DAE">8,30%</td><td data-h="Rate">2 – 36</td></tr>
+      <tr><td data-h="Tip">Treapta 2</td><td data-h="Sumă">11.000 – 25.000 lei</td><td data-h="Dobândă" class="big">13%</td><td data-h="DAE">7,30%</td><td data-h="Rate">12 – 60</td></tr>
+      <tr><td data-h="Tip">Treapta 3</td><td data-h="Sumă">26.000 – 50.000 lei</td><td data-h="Dobândă" class="big">11%</td><td data-h="DAE">6,10%</td><td data-h="Rate">24 – 60</td></tr>
+      <tr class="grp"><th colspan="5">Ocazional</th></tr>
+      <tr><td data-h="Tip">Treapta 1</td><td data-h="Sumă">până la 10.000 lei</td><td data-h="Dobândă" class="big">17%</td><td data-h="DAE">9,40%</td><td data-h="Rate">2 – 36</td></tr>
+      <tr><td data-h="Tip">Treapta 2</td><td data-h="Sumă">11.000 – 25.000 lei</td><td data-h="Dobândă" class="big">15%</td><td data-h="DAE">8,50%</td><td data-h="Rate">12 – 60</td></tr>
+      <tr><td data-h="Tip">Treapta 3</td><td data-h="Sumă">26.000 – 50.000 lei</td><td data-h="Dobândă" class="big">13%</td><td data-h="DAE">7,30%</td><td data-h="Rate">24 – 60</td></tr>
+      <tr class="grp"><th colspan="5">Alte tipuri</th></tr>
+      <tr><td data-h="Tip"><b>Tineri</b></td><td data-h="Sumă">5.000 – 40.000 lei</td><td data-h="Dobândă" class="big">9%</td><td data-h="DAE">4,85%</td><td data-h="Rate">12 – 60</td></tr>
+      <tr><td data-h="Tip"><b>Investiții</b></td><td data-h="Sumă">51.000 – 70.000 lei</td><td data-h="Dobândă" class="big">9,5%</td><td data-h="DAE">5,20%</td><td data-h="Rate">36 – 60</td></tr>
+      <tr><td data-h="Tip"><b>Investiții</b></td><td data-h="Sumă">75.000 – 100.000 lei</td><td data-h="Dobândă" class="big">8%</td><td data-h="DAE">4,30%</td><td data-h="Rate">36 – 60 (până la 84 cu aprobarea Consiliului Director)</td></tr>
+      <tr><td data-h="Tip"><b>Social</b></td><td data-h="Sumă">600 – 5.000 lei</td><td data-h="Dobândă" class="big">10%</td><td data-h="DAE">5,35%</td><td data-h="Rate">până la 24</td></tr>
+      <tr><td data-h="Tip"><b>De urgență</b></td><td data-h="Sumă">fondul social minus 3 cotizații maxime</td><td data-h="Dobândă" class="big">cost total 2%</td><td data-h="DAE">–</td><td data-h="Rate">30 de zile</td></tr>
+      <tr id="promo"><td data-h="Tip"><b>Promoțional</b></td><td data-h="Sumă">5.000 / 6.000 / 7.000 lei</td><td data-h="Dobândă" class="big">13%</td><td data-h="DAE">7,20%</td><td data-h="Rate">12</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:1rem">* DAE orientativ; variază în funcție de numărul de rate. Suma minimă: 600 lei. Fondul social minim: 600 lei (se poate completa la aprobare). Total împrumuturi în derulare: maximum 100.000 lei pe membru.</p>
+  <div class="card" style="margin-top:var(--s3)"><h3>Promoțional „Sărbătorile Iernii 2026” (16.11 – 30.12.2026)</h3>
+    <table class="vs" style="margin-top:.5rem"><thead><tr><th scope="col">Sumă</th><th scope="col" class="car">Rată lunară</th><th scope="col">Dobândă totală</th></tr></thead>
+    <tbody><tr><th scope="row">5.000 lei</th><td class="car">447 lei</td><td data-h="Dobândă totală">359 lei</td></tr><tr><th scope="row">6.000 lei</th><td class="car">536 lei</td><td data-h="Dobândă totală">432 lei</td></tr><tr><th scope="row">7.000 lei</th><td class="car">625 lei</td><td data-h="Dobândă totală">503 lei</td></tr></tbody></table>
+    <p class="small muted" style="margin:1rem 0 0">Se poate acorda și membrilor care au alte împrumuturi, dacă ratele cumulate se încadrează în gradul de îndatorare. Pe durata rambursării nu se pot face plăți anticipate la celelalte împrumuturi. Ofertele se anunță la agenții, prin SMS și pe site.</p></div>
+</div></section>
+
+<section class="section" id="tipuri"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Tipuri</span><h2>Cui se adresează fiecare împrumut</h2></div></div>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><h3>Tradițional</h3><p class="muted">Pentru membrii cu vechime de peste 3 luni. Până la 5 ori fondul social, maximum 60 de rate. Dacă fondul acoperă suma și dobânda, nu sunt necesari giranți.</p></div>
+    <div class="card"><span class="num">02</span><h3>Ocazional</h3><p class="muted">Pentru membrii noi (cu fond de minimum 3 cotizații maxime), pentru un al doilea împrumut sau pentru sume peste 5 ori fondul social.</p></div>
+    <div class="card"><span class="num">03</span><h3>Tineri</h3><p class="muted">Pentru membrii cu vârsta între 18 și 35 de ani împliniți în anul solicitării. Cu girant sau fideiusiune.</p></div>
+    <div class="card"><span class="num">04</span><h3>Investiții, inclusiv verzi</h3><p class="muted">Locuință, renovare, izolație, autoturism (inclusiv electric), electrocasnice eficiente, panouri solare, afacere.</p></div>
+    <div class="card"><span class="num">05</span><h3>Social</h3><p class="muted">Pentru membrii cu venituri de până la 2.000 lei sau pentru cazuri sociale dovedite cu acte. Maximum 24 de rate.</p></div>
+    <div class="card"><span class="num">06</span><h3>De urgență</h3><p class="muted">Suma: fondul social minus 3 cotizații maxime. Se restituie integral după 30 de zile. Se acordă doar dacă fondul nu garantează alt împrumut.</p></div>
+  </div>
+</div></section>
+
+<section class="section soft" id="conditii"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Condiții</span><h2>Condiții de acordare</h2></div></div>
+  <div class="grid g3">
+    <div class="card"><span class="num">01</span><h3>Solicitantul</h3><ul class="check"><li>Este membru C.A.R. ROMAN</li><li>Are domiciliul în județul Brașov</li><li>Lucrează de minimum 12 luni la același angajator</li><li>Angajatorul are minimum 10 salariați și este pe profit</li></ul></div>
+    <div class="card"><span class="num">02</span><h3>Venitul</h3><ul class="check"><li>Rata de cel mult 33% din venitul net</li><li>Fără restanțe la alte împrumuturi</li><li>Întreținerea și utilitățile plătite la zi</li></ul></div>
+    <div class="card"><span class="num">03</span><h3>Garanția</h3><ul class="check"><li>Fondul social</li><li>Giranți, după caz</li><li>Coplătitor, după caz</li></ul><a class="link-arrow" href="cum-functioneaza.html#coplatitor">Girant sau coplătitor</a></div>
+  </div>
+  <div class="grid g3" style="margin-top:var(--s3)">
+    <div class="card"><h3>Ce verificăm</h3><p class="muted" style="margin:0">Istoricul de rambursare, Biroul de Credit, ANAF, UTCAR, situația angajatorului și plata la zi a întreținerii și utilităților.</p></div>
+    <div class="card"><h3>Cine aprobă</h3><p class="muted" style="margin:0">Până la 50.000 lei: directorul economic. Între 51.000 și 100.000 lei: Consiliul Director. Pentru sumele de până la 50.000 lei, banii se plătesc cel târziu a doua zi după solicitare.</p></div>
+    <div class="card"><h3>Înainte de semnare</h3><p class="muted" style="margin:0">Primiți consultanță și Formularul cu informații standard la nivel european. La final primiți contractul, graficul de rambursare și dispoziția de plată. Sumele peste echivalentul a 10.000 EUR se raportează la ONPCSB.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="plati"><div class="wrap split top">
+  <div>
+    <span class="eyebrow">Plăți</span>
+    <h2>Cum se plătesc ratele și cotizațiile</h2>
+    <ul class="check"><li>La casieria agențiilor</li><li>Prin bancă, în contul de mai jos</li><li>Prin reținere pe statul de plată, dacă angajatorul acceptă</li></ul>
+    <p class="muted">Plata poate fi făcută și de altă persoană, în numele membrului. Dobânda se calculează la data din extrasul de cont.</p>
+  </div>
+  <div class="card">
+    <h3>Plata prin bancă</h3>
+    <dl class="agency" style="border:0"><div class="body" style="padding:0"><dl>
+      <dt>Beneficiar</dt><dd>C.A.R. ROMAN Brașov</dd><dt>CUI</dt><dd>9429082</dd><dt>IBAN</dt><dd style="overflow-wrap:anywhere"><b>RO14 BRDE 080S V058 6136 0800</b></dd><dt>Banca</dt><dd>BRD Brașov</dd></dl></div></dl>
+    <p class="small" style="margin:0"><b>La detalii plată:</b> numele membrului și împărțirea sumei (cotizație, fond de deces, rată și dobândă).</p>
+    <p class="small muted" style="margin:.8rem 0 0">Ordinea în care se distribuie o plată: cotizație, fond de deces, penalizări, dobândă, rată. O plată mai mică decât rata generează restanță.</p>
+  </div>
+</div></section>
+
+<section class="section soft" id="facilitati"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Facilități</span><h2>Dacă veniturile se modifică</h2></div><a class="link-arrow" href="formulare.html#imprumut">Formulare</a></div>
+  <div class="grid g4">
+    <div class="card"><h3>Amânare</h3><p class="muted" style="margin:0">Maximum 2 rate pe durata împrumutului, cu dobânda plătită la zi.</p></div>
+    <div class="card"><h3>Compensare</h3><p class="muted" style="margin:0">Maximum 4 rate plătite din fondul social, la cerere scrisă, cu dobânda și cotizația la zi.</p></div>
+    <div class="card"><h3>Reeșalonare</h3><p class="muted" style="margin:0">La scăderea venitului, cu documente justificative, prin act adițional. De regulă o singură dată; maximum 60 de luni. Garanțiile rămân.</p></div>
+    <div class="card"><h3>Refinanțare</h3><p class="muted" style="margin:0">Majorarea soldului fără achitarea împrumutului existent, cu dobânda plătită la zi.</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="restante"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Întârzieri</span><h2>Ce se întâmplă în caz de întârziere</h2></div></div>
+  <ol class="steps row" style="--n:4">
+    <li><h4>Peste 15 zile</h4><p>Titularul este contactat telefonic sau prin SMS.</p></li>
+    <li><h4>Peste 30 de zile</h4><p>Notificare scrisă către titular și coplătitor.</p></li>
+    <li><h4>La 60 de zile</h4><p>Notificare și către giranți.</p></li>
+    <li><h4>Peste 90 de zile</h4><p>Rezilierea contractului și executare silită.</p></li>
+  </ol>
+  <p class="muted" style="margin-top:1.5rem">Contractul de împrumut este titlu executoriu. Datoria se poate recupera și din fondul social al coplătitorilor și al giranților care au garantat cu fondul social, fără acordul acestora. Dobânzile penalizatoare cumulate nu pot depăși dobânda legală.</p>
+</div></section>
+
+</main>
+<script src="layout.js?v=1796947310"></script>
+<script>
+(()=>{const c=document.getElementById('sig'),x=c.getContext('2d');let d=false,has=false;
+function fit(){const r=c.getBoundingClientRect(),p=devicePixelRatio||1;c.width=r.width*p;c.height=r.height*p;x.scale(p,p);x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0F2142';has=false}
+fit();addEventListener('resize',fit);
+const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))});
+c.addEventListener('pointermove',e=>{if(!d)return;x.lineTo(...pt(e));x.stroke();has=true});
+c.addEventListener('pointerup',()=>d=false);
+document.getElementById('sig-clear').onclick=()=>{x.clearRect(0,0,c.width,c.height);has=false};
+document.getElementById('cerere').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=document.getElementById('err');
+ if(!f.checkValidity()){err.textContent='Vă rugăm să completați toate câmpurile și să bifați confirmarea.';err.hidden=false;return}
+ if(!has){err.textContent='Vă rugăm să semnați în chenar.';err.hidden=false;return}
+ err.hidden=true;document.getElementById('done').hidden=false});
+})();
+</script>
+<script src="tabs.js?v=1796944709"></script>
+</body>
+</html>

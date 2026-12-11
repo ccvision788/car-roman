@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cerere de împrumut online — C.A.R. ROMAN Brașov</title>
+<link rel="stylesheet" href="tokens.css?v=1796947310"><link rel="stylesheet" href="site.css?v=1796947310">
+</head>
+<body>
+<main id="continut">
+<section class="page-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Fir de navigare"><a href="index.html">Acasă</a> / Cerere de împrumut</nav>
+  <h1>Cerere de împrumut online</h1>
+</div></section>
+
+<section class="section"><div class="wrap" style="max-width:720px">
+  <form class="card" id="cerere" novalidate>
+    <h2 class="f-step">1. Date personale</h2>
+    <div class="field"><label for="n">Nume și prenume</label><input id="n" type="text" autocomplete="name" required></div>
+    <div class="row-f"><div class="field"><label for="loc">Localitatea de domiciliu</label><input id="loc" type="text" required></div><div class="field"><label for="jud">Județul</label><input id="jud" type="text" required></div></div>
+    <div class="row-f"><div class="field"><label for="str">Strada</label><input id="str" type="text" required></div><div class="field"><label for="nr">Nr.</label><input id="nr" type="text" required></div></div>
+    <div class="row-f r3"><div class="field"><label for="bl">Bl.</label><input id="bl"></div><div class="field"><label for="sc">Sc.</label><input id="sc"></div><div class="field"><label for="ap">Ap.</label><input id="ap"></div></div>
+    <div class="row-f"><div class="field"><label for="dn">Data nașterii</label><input id="dn" type="date" required></div><div class="field"><label for="ln">Locul nașterii (localitate, județ)</label><input id="ln" type="text" required></div></div>
+    <div class="row-f"><div class="field"><label for="ta">Prenumele tatălui</label><input id="ta" type="text" required></div><div class="field"><label for="ma">Prenumele mamei</label><input id="ma" type="text" required></div></div>
+    <div class="field"><label for="t">Telefon</label><input id="t" type="tel" autocomplete="tel" required></div>
+    <h2 class="f-step">2. Loc de muncă</h2>
+    <div class="field"><label for="ang">Angajat la</label><input id="ang" type="text" required></div>
+    <div class="row-f"><div class="field"><label for="fn">Funcția</label><input id="fn" type="text" required></div><div class="field"><label for="dang">Din data de</label><input id="dang" type="date" required></div></div>
+    <h2 class="f-step">3. Împrumutul</h2>
+    <div class="row-f"><div class="field"><label for="s">Suma solicitată (lei)</label><input id="s" type="number" inputmode="numeric" min="300" step="50" required></div><div class="field"><label for="r">Număr de rate lunare</label><input id="r" type="number" inputmode="numeric" min="1" max="60" required></div></div>
+    <div class="field"><label for="d">Destinația împrumutului</label><select id="d" required><option value="" disabled selected>Alegeți destinația</option><option>Necesități curente</option><option>Bunuri de uz casnic</option><option>Achiziție/Amenajare locuință</option><option>Achiziție/Reparație auto</option><option>Educație, taxe școlare</option><option>Sănătate</option><option>Vacanță, sărbători</option><option>Evenimente</option><option>Verde (echipamente ECO)</option><option>Dezvoltare afacere</option><option>Agricultură</option></select></div>
+    <p class="hint">Vă rugăm să nu completați CNP-ul sau datele din actul de identitate. Acestea se confirmă la contactul cu angajatul CAR.</p>
+    <h2 class="f-step">4. Declarații și semnătură</h2>
+    <label class="check-row"><input type="checkbox" required><span>Declar că toate datele de mai sus sunt reale. Sunt de acord ca C.A.R. ROMAN Brașov să obțină și să transmită datele mele personale în condițiile legii și garantez împrumutul cu Fondul Social propriu (<a href="documente/Cerere-Imprumut-Online.pdf">textul complet al cererii</a>).</span></label>
+    <label class="check-row"><input type="checkbox" required><span>Sunt de acord ca, la o întârziere a ratelor de peste 60 de zile, soldul împrumutului și dobânda să fie recuperate din Fondul Social (Legea 122/1996).</span></label>
+    <div class="field"><label>Semnătura</label>
+      <canvas id="sig" class="sig-pad" aria-label="Zonă pentru semnătură"></canvas>
+      <button type="button" class="btn btn-outline sig-clear" id="sig-clear">Șterge semnătura</button>
+    </div>
+    <div class="hp" aria-hidden="true"><label for="website">Nu completați</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="check-row"><input type="checkbox" id="ok" required><span>Sunt de acord cu prelucrarea datelor personale (<a href="documente/Procedura-Date-Personale-Extras.pdf">GDPR</a>).</span></label>
+    <button class="btn btn-navy" style="width:100%">Semnez și trimit cererea</button>
+    <p class="hint">Cererea semnată ajunge la imprumut.online@car-roman-brasov.ro. Un angajat CAR vă va contacta telefonic pentru pașii următori.</p>
+    <p class="hint" id="err" role="alert" hidden></p>
+    <p role="status" id="done" hidden>Cererea a fost pregătită.</p>
+  </form>
+</div></section>
+</main>
+<script src="layout.js?v=1796947310"></script>
+<script>
+(()=>{const c=document.getElementById('sig'),x=c.getContext('2d');let d=false,has=false;
+function fit(){const r=c.getBoundingClientRect(),p=devicePixelRatio||1;c.width=r.width*p;c.height=r.height*p;x.scale(p,p);x.lineWidth=2.2;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0F2142';has=false}
+fit();addEventListener('resize',fit);
+const pt=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.addEventListener('pointerdown',e=>{d=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...pt(e))});
+c.addEventListener('pointermove',e=>{if(!d)return;x.lineTo(...pt(e));x.stroke();has=true});
+c.addEventListener('pointerup',()=>d=false);
+document.getElementById('sig-clear').onclick=()=>{x.clearRect(0,0,c.width,c.height);has=false};
+document.getElementById('cerere').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=document.getElementById('err');
+ if(!f.checkValidity()){err.textContent='Vă rugăm să completați toate câmpurile și să bifați confirmarea.';err.hidden=false;return}
+ if(!has){err.textContent='Vă rugăm să semnați în chenar.';err.hidden=false;return}
+ err.hidden=true;document.getElementById('done').hidden=false});
+})();
+</script>
+</body>
+</html>

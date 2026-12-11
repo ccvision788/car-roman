@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siglă v2 — CAR ROMAN</title>
+<link rel="stylesheet" href="tokens.css?v=1796947310"><link rel="stylesheet" href="site.css?v=1796947310">
+<style>
+.grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.stage{display:flex;align-items:center;justify-content:center;min-height:230px;background:#fff;border-radius:12px;margin-bottom:var(--s2);border:1px solid var(--line);padding:1rem}
+.stage.dark{background:var(--navy-900)}
+.stage svg{max-width:100%;height:auto}
+.sizes{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin:var(--s2) 0}
+</style>
+</head>
+<body style="padding-bottom:0">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Hexagon cu monograma CAR (fără tricolor). -->
+    <symbol id="hex" viewBox="0 0 200 174">
+      <polygon points="50,2 150,2 198,87 150,172 50,172 2,87" fill="var(--hex-fill,#1B3566)"/>
+      <polygon points="56,12 144,12 186,87 144,162 56,162 14,87" fill="none" stroke="var(--hex-line,#FFC72C)" stroke-width="2.5"/>
+      <g font-family="Georgia, 'Times New Roman', serif" font-weight="400" fill="var(--hex-ink,#FFFFFF)">
+        <text x="30" y="136" font-size="118">C</text>
+        <text x="72" y="92" font-size="62">A</text>
+        <text x="98" y="136" font-size="74">R</text>
+      </g>
+    </symbol>
+    <!-- Camion de epocă, desen propriu. -->
+    <symbol id="truck" viewBox="0 0 120 60">
+      <path d="M6 42V24h56v18z" fill="currentColor"/>
+      <path d="M6 21h56" stroke="currentColor" stroke-width="2"/>
+      <path d="M66 42V14q0-6 6-6h18q5 0 7 5l6 13q8 1 10 6v10z" fill="currentColor"/>
+      <path d="M73 13h15l5 11H73z" fill="var(--truck-win,#fff)"/>
+      <rect x="106" y="30" width="6" height="3" rx="1" fill="var(--truck-win,#fff)"/>
+      <circle cx="24" cy="46" r="9" fill="currentColor"/><circle cx="24" cy="46" r="3.5" fill="var(--truck-win,#fff)"/>
+      <circle cx="96" cy="46" r="9" fill="currentColor"/><circle cx="96" cy="46" r="3.5" fill="var(--truck-win,#fff)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="wrap section">
+  <span class="eyebrow">Identitate vizuală, v2</span>
+  <h1>Sigla <span class="accent">C.A.R. ROMAN</span></h1>
+  <p class="lead">Pornind de la emblema UNCARSR: hexagonul cu monograma CAR, fără drapel, plus camionul și numele.</p>
+
+  <div class="grid" style="margin-top:var(--s4)">
+    <section class="card">
+      <h3>1, Emblemă + nume, camion sub nume</h3>
+      <div class="stage">
+        <svg width="440" height="160" viewBox="0 0 440 160" role="img" aria-label="Sigla C.A.R. ROMAN, varianta 1">
+          <use href="#hex" x="4" y="8" width="150" height="130"/>
+          <text x="172" y="66" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="50" fill="#1A2A3A">C.A.R.</text>
+          <text x="172" y="112" font-family="DM Sans, sans-serif" font-weight="700" font-size="42" letter-spacing="5" fill="#1A2A3A">ROMAN</text>
+          <line x1="172" y1="148" x2="420" y2="148" stroke="#FFC72C" stroke-width="2"/>
+          <use href="#truck" x="352" y="118" width="64" height="32" style="color:#C49A22"/>
+        </svg>
+      </div>
+      <div class="stage dark">
+        <svg width="440" height="160" viewBox="0 0 440 160" role="img" aria-label="Varianta 1 pe fundal închis" style="--hex-fill:#FFC72C;--hex-ink:#1A2A3A;--hex-line:#1A2A3A;--truck-win:#1A2A3A">
+          <use href="#hex" x="4" y="8" width="150" height="130"/>
+          <text x="172" y="66" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="50" fill="#fff">C.A.R.</text>
+          <text x="172" y="112" font-family="DM Sans, sans-serif" font-weight="700" font-size="42" letter-spacing="5" fill="#fff">ROMAN</text>
+          <line x1="172" y1="148" x2="420" y2="148" stroke="#FFC72C" stroke-width="2"/>
+          <use href="#truck" x="352" y="118" width="64" height="32" style="color:#FFC72C"/>
+        </svg>
+      </div>
+      <p class="small muted">Cea mai apropiată de sigla UNCARSR. <b>Recomandarea mea pentru antet.</b></p>
+    </section>
+
+    <section class="card">
+      <h3>2, Camionul pe „drum”, sub emblemă</h3>
+      <div class="stage">
+        <svg width="540" height="175" viewBox="0 0 540 175" role="img" aria-label="Sigla C.A.R. ROMAN, varianta 2">
+          <use href="#hex" x="20" y="4" width="130" height="113"/>
+          <use href="#truck" x="38" y="122" width="94" height="47" style="color:#1B3566"/>
+          <line x1="10" y1="170" x2="160" y2="170" stroke="#FFC72C" stroke-width="3"/>
+          <text x="180" y="78" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="50" fill="#1A2A3A">C.A.R. <tspan fill="#8A6A10" font-style="italic">ROMAN</tspan></text>
+          <text x="182" y="110" font-family="DM Sans, sans-serif" font-weight="700" font-size="13" letter-spacing="1.6" fill="#46586B">CASA DE AJUTOR RECIPROC, BRAȘOV</text>
+          <text x="182" y="134" font-family="DM Sans, sans-serif" font-weight="700" font-size="13" letter-spacing="2" fill="#8A6A10">DIN 1949</text>
+        </svg>
+      </div>
+      <p class="small muted">Camionul „poartă” emblema. Bună pentru documente, afiș și footer.</p>
+    </section>
+
+    <section class="card">
+      <h3>3, Camionul în hexagon, sub monogramă</h3>
+      <div class="stage">
+        <svg width="540" height="150" viewBox="0 0 540 150" role="img" aria-label="Sigla C.A.R. ROMAN, varianta 3">
+          <g transform="translate(6 4)">
+            <g transform="scale(.8)">
+              <polygon points="50,2 150,2 198,87 150,172 50,172 2,87" fill="#1B3566"/>
+              <polygon points="56,12 144,12 186,87 144,162 56,162 14,87" fill="none" stroke="#FFC72C" stroke-width="2.5"/>
+              <g font-family="Georgia, 'Times New Roman', serif" font-weight="400" fill="#fff">
+                <text x="40" y="100" font-size="86">C</text><text x="74" y="66" font-size="46">A</text><text x="96" y="100" font-size="54">R</text>
+              </g>
+              <use href="#truck" x="64" y="112" width="72" height="36" style="color:#FFC72C;--truck-win:#1B3566"/>
+            </g>
+          </g>
+          <text x="186" y="72" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="44" fill="#1A2A3A">C.A.R. ROMAN</text>
+          <text x="188" y="102" font-family="DM Sans, sans-serif" font-weight="700" font-size="13" letter-spacing="1.6" fill="#46586B">CASA DE AJUTOR RECIPROC, BRAȘOV</text>
+        </svg>
+      </div>
+      <p class="small muted">Totul într-un singur semn. Merge ca favicon și pe aplicație. Minus: camionul e mic.</p>
+    </section>
+  </div>
+
+  <h2 style="margin-top:var(--s5)">Dimensiuni mici</h2>
+  <div class="sizes">
+    <svg width="64" height="56" role="img" aria-label="emblemă 64 px"><use href="#hex"/></svg>
+    <svg width="40" height="35" role="img" aria-label="emblemă 40 px"><use href="#hex"/></svg>
+    <svg width="24" height="21" role="img" aria-label="emblemă 24 px"><use href="#hex"/></svg>
+    <svg width="64" height="32" style="color:#C49A22" aria-hidden="true"><use href="#truck"/></svg>
+    <span class="muted">favicon, avatar social, separator</span>
+  </div>
+</main>
+</body>
+</html>

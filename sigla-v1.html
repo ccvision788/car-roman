@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concepte siglă — CAR ROMAN</title>
+<link rel="stylesheet" href="tokens.css?v=1796947310">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs-base)/var(--lh) var(--font-body)}
+main{max-width:var(--maxw);margin:0 auto;padding:var(--s4) 16px}
+h1,h2{font-family:var(--font-head);color:var(--navy-900);margin:0 0 var(--s2)}
+h1{font-size:var(--fs-h1)} h2{font-size:var(--fs-h3)}
+.note{background:var(--paper-2);border-left:4px solid var(--brick-700);padding:var(--s2);margin-bottom:var(--s4)}
+.grid{display:grid;gap:var(--s4);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);box-shadow:var(--shadow)}
+.stage{display:flex;align-items:center;justify-content:center;min-height:240px;background:var(--paper);border-radius:8px;margin-bottom:var(--s2)}
+.stage.dark{background:var(--navy-900)}
+.sizes{display:flex;gap:var(--s3);align-items:center;margin:var(--s2) 0}
+ul{padding-left:1.2em;margin:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Camion de epocă stilizat, desen propriu: cabină rotunjită cu capotă scurtă, bena joasă, 2 roți. -->
+    <symbol id="truck" viewBox="0 0 120 60">
+      <path d="M6 42 V24 H62 V42 Z" fill="currentColor"/>                       <!-- bena -->
+      <path d="M6 22 H62" stroke="currentColor" stroke-width="2"/>              <!-- bordura benei -->
+      <path d="M66 42 V14 q0-6 6-6 H90 q5 0 7 5 l6 13 q8 1 10 6 V42 Z" fill="currentColor"/> <!-- cabina + capota -->
+      <path d="M73 13 H88 l5 11 H73 Z" fill="var(--truck-win, #FBF7EE)"/>        <!-- geam -->
+      <rect x="106" y="30" width="6" height="3" rx="1" fill="var(--truck-win, #FBF7EE)"/> <!-- far -->
+      <circle cx="24" cy="46" r="9" fill="currentColor"/><circle cx="24" cy="46" r="3.5" fill="var(--truck-win, #FBF7EE)"/>
+      <circle cx="96" cy="46" r="9" fill="currentColor"/><circle cx="96" cy="46" r="3.5" fill="var(--truck-win, #FBF7EE)"/>
+      <path d="M0 56 H120" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4"/> <!-- drumul -->
+    </symbol>
+  </defs>
+</svg>
+
+<main>
+  <h1>3 concepte de siglă</h1>
+  <p class="note"><strong>Desene proprii, „inspirate de”.</strong> Nu folosesc sigla, numele grafic sau forme ale mărcilor Roman SA / DAC. Dreptul de a folosi referința istorică trebuie verificat juridic (Q38) înainte de lansare.</p>
+
+  <div class="grid">
+    <!-- A -->
+    <section class="card">
+      <h2>A, Ștampila</h2>
+      <div class="stage">
+        <svg width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="Siglă A: ștampilă rotundă cu camion">
+          <defs><path id="arcTop" d="M30 100 a70 70 0 0 1 140 0"/><path id="arcBot" d="M24 100 a76 76 0 0 0 152 0"/></defs>
+          <g style="color:var(--brick-700)" transform="rotate(-6 100 100)">
+            <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="5"/>
+            <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <text font-family="Bitter" font-weight="800" font-size="19" letter-spacing="3" fill="currentColor"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">CAR „ROMAN”</textPath></text>
+            <text font-family="Bitter" font-weight="700" font-size="15" letter-spacing="4" fill="currentColor"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">BRAȘOV, DIN 1949</textPath></text>
+            <use href="#truck" x="45" y="82" width="110" height="55" style="color:var(--navy-900)"/>
+          </g>
+        </svg>
+      </div>
+      <ul><li>Trimite direct la ștampilele vechi și la carnetul de membru (R37).</li><li>Merge ca badge „din 1949” pe tot site-ul.</li><li>Minus: la dimensiuni mici (favicon), textul circular nu se mai citește. Folosim doar camionul.</li></ul>
+    </section>
+
+    <!-- B -->
+    <section class="card">
+      <h2>B, Profil la drum</h2>
+      <div class="stage">
+        <svg width="100%" height="120" viewBox="0 0 360 120" role="img" aria-label="Siglă B: camion deasupra numelui ROMAN">
+          <use href="#truck" x="6" y="8" width="96" height="48" style="color:var(--brick-700)"/>
+          <text x="110" y="52" font-family="Bitter" font-weight="800" font-size="46" fill="var(--navy-900)" letter-spacing="2">ROMAN</text>
+          <text x="112" y="78" font-family="Source Sans 3" font-weight="700" font-size="14" letter-spacing="1" textLength="232" lengthAdjust="spacingAndGlyphs" fill="var(--ink-soft)">CASA DE AJUTOR RECIPROC</text>
+          <text x="112" y="98" font-family="Source Sans 3" font-weight="600" font-size="14" letter-spacing="2.4" fill="var(--brick-700)">BRAȘOV, DIN 1949</text>
+        </svg>
+      </div>
+      <div class="stage dark">
+        <svg width="100%" height="120" viewBox="0 0 360 120" role="img" aria-label="Siglă B pe fundal închis" style="--truck-win:#0F1F3D">
+          <use href="#truck" x="6" y="8" width="96" height="48" style="color:#E9A58F"/>
+          <text x="110" y="52" font-family="Bitter" font-weight="800" font-size="46" fill="#fff" letter-spacing="2">ROMAN</text>
+          <text x="112" y="78" font-family="Source Sans 3" font-weight="700" font-size="14" letter-spacing="1" textLength="232" lengthAdjust="spacingAndGlyphs" fill="#C9D3E6">CASA DE AJUTOR RECIPROC</text>
+        </svg>
+      </div>
+      <ul><li><strong>Recomandarea mea.</strong> Cea mai lizibilă în antet și pe mobil.</li><li>Camionul „merge înainte”: mesaj de continuitate și sprijin.</li><li>Camionul singur devine favicon și element grafic recurent.</li></ul>
+    </section>
+
+    <!-- C -->
+    <section class="card">
+      <h2>C, Emblema de carnet</h2>
+      <div class="stage">
+        <svg width="200" height="210" viewBox="0 0 200 210" role="img" aria-label="Siglă C: emblemă dreptunghiulară, ca o copertă de carnet">
+          <rect x="20" y="10" width="160" height="190" rx="14" fill="var(--navy-900)"/>
+          <rect x="30" y="20" width="140" height="170" rx="8" fill="none" stroke="var(--ochre-500)" stroke-width="2"/>
+          <text x="100" y="62" text-anchor="middle" font-family="Bitter" font-weight="800" font-size="30" fill="#fff" letter-spacing="1">ROMAN</text>
+          <text x="100" y="84" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="9.5" fill="#C9D3E6" letter-spacing="1" textLength="126" lengthAdjust="spacingAndGlyphs">CASA DE AJUTOR RECIPROC</text>
+          <use href="#truck" x="45" y="98" width="110" height="55" style="color:#E9A58F;--truck-win:#0F1F3D"/>
+          <text x="100" y="178" text-anchor="middle" font-family="Bitter" font-weight="700" font-size="15" fill="var(--ochre-500)" letter-spacing="3">BRAȘOV, 1949</text>
+        </svg>
+      </div>
+      <ul><li>Evocă coperta carnetului de membru.</li><li>Foarte bună pentru documente, cardul de membru și rețelele sociale.</li><li>Minus: e mai „grea” în antetul site-ului; are nevoie de o variantă orizontală.</li></ul>
+    </section>
+  </div>
+
+  <h2 style="margin-top:var(--s5)">Camionul ca element recurent</h2>
+  <div class="sizes" aria-label="Camionul la mai multe dimensiuni">
+    <svg width="96" height="48" style="color:var(--navy-900)"><use href="#truck"/></svg>
+    <svg width="48" height="24" style="color:var(--brick-700)"><use href="#truck"/></svg>
+    <svg width="32" height="16" style="color:var(--navy-700)"><use href="#truck"/></svg>
+    <span style="color:var(--ink-soft)">favicon, separator de secțiune, footer</span>
+  </div>
+</main>
+</body>
+</html>
