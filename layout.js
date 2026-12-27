@@ -78,6 +78,7 @@ document.body.insertAdjacentHTML('beforeend', `
       <nav aria-label="Legal"><a href="documente/Termeni-si-Conditii.pdf" download>Termeni și condiții</a><a href="documente/Procedura-Date-Personale-Extras.pdf" download>Protecția datelor (GDPR)</a></nav>
       <div class="anpc"><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener"><img src="img/anpc-sal.png" alt="ANPC – Soluționarea alternativă a litigiilor (SAL)" width="230" height="58"></a><a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home.chooseLanguage" target="_blank" rel="noopener"><img src="img/anpc-sol.png" alt="Soluționarea online a litigiilor (SOL)" width="230" height="58"></a></div>
     </div>
+    <div class="semn"><span>Concept &amp; realizare</span> <a href="https://ccdigital.studio" target="_blank" rel="noopener">CC digital studio</a></div>
   </div>
 </footer>`);
 

@@ -1333,3 +1333,13 @@ html>.mobile-nav a.m-on,html>.mobile-nav .m-pg.m-on{box-shadow:inset 4px 0 0 #D9
 @media(max-width:600px){.map iframe{zoom:1.35501;height:207px}}
 /* tableta si desktop: aceeasi corectie de harta pentru Safari (main are zoom .9) */
 @media(min-width:601px){.map iframe{zoom:1.11111;height:252px}}
+/* semnatura realizator, la finalul footerului */
+.footer .semn{border-top:1px solid #D9A400;margin-top:22px;padding:16px 0 4px;text-align:center;font-size:13px;line-height:1.4;color:#5B6880}
+.footer .semn a{display:inline-block;margin-left:.3em;color:#1B3566;font-weight:600;letter-spacing:.02em;text-decoration:underline;text-decoration-color:#D9A400;text-decoration-thickness:1px;text-underline-offset:5px}
+.footer .semn a::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.4em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23D9A400' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 10L10 2M4 2h6v6'/%3E%3C/svg%3E") center/contain no-repeat}
+.footer .semn a:hover{color:#0F2142;text-decoration-thickness:2px}
+@media(max-width:600px){.footer .semn{font-size:16.4px;margin-top:20px;padding-top:14px}.footer .semn span{display:block}.footer .semn a{margin:0;padding:6px 8px 8px;font-size:18px}}
+/* desktop: linia de deasupra termenilor galbena, dintr-un capat in altul; cea de deasupra semnaturii, gri, abia vizibila */
+@media(min-width:601px){.footer .semn{border-top-color:var(--line)}
+.footer .bottom{position:relative;border-top-color:transparent}
+.footer .bottom::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:#D9A400;border-image:linear-gradient(#D9A400,#D9A400) fill 0/0/0 100vw;pointer-events:none}}
