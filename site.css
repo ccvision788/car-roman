@@ -1331,3 +1331,5 @@ html>.mobile-nav a.m-on,html>.mobile-nav .m-pg.m-on{box-shadow:inset 4px 0 0 #D9
 @media(max-width:600px){.footer .anpc a{width:37%!important}}
 /* mobil: Safari micsoreaza de doua ori harta din cauza zoom-ului paginii (.82 x .9); il anulam pe iframe */
 @media(max-width:600px){.map iframe{zoom:1.35501;height:207px}}
+/* tableta si desktop: aceeasi corectie de harta pentru Safari (main are zoom .9) */
+@media(min-width:601px){.map iframe{zoom:1.11111;height:252px}}
