@@ -1343,3 +1343,11 @@ html>.mobile-nav a.m-on,html>.mobile-nav .m-pg.m-on{box-shadow:inset 4px 0 0 #D9
 @media(min-width:601px){.footer .semn{border-top-color:var(--line)}
 .footer .bottom{position:relative;border-top-color:transparent}
 .footer .bottom::before{content:"";position:absolute;top:-1px;left:0;right:0;height:1px;background:#D9A400;border-image:linear-gradient(#D9A400,#D9A400) fill 0/0/0 100vw;pointer-events:none}}
+
+/* pictograma ANPC SAL: exact 250 x 50 px pe ecran (Ordinul ANPC 270/2026); valorile compenseaza zoom-ul din footer */
+.footer .bottom .anpc{display:block!important;width:auto}
+.footer .bottom .anpc a{display:block!important;width:auto!important}
+.footer .bottom .anpc img{width:258.48px!important;height:51.7px!important;max-width:none!important;object-fit:contain;object-position:right center}
+@media(max-width:600px){.footer .bottom .anpc img{width:315.24px!important;height:63.05px!important;object-position:left center}}
+/* tableta: pictograma trece pe randul al doilea, deci se aliniaza la stanga */
+@media(max-width:988px){.footer .bottom .anpc img{object-position:left center}}

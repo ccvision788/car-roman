@@ -75,8 +75,8 @@ document.body.insertAdjacentHTML('beforeend', `
     </div>
     <div class="bottom">
       <div class="copy"><span>© C.A.R. „ROMAN” Brașov. Toate drepturile rezervate.</span><p class="legal-note">Conținutul acestui site (texte, imagini, documente, elemente grafice și programe) este proprietatea C.A.R. „ROMAN” Brașov și este protejat de legislația privind drepturile de autor. Reproducerea, copierea sau folosirea lui, integral ori parțial, fără acordul scris al asociației este interzisă.</p></div>
-      <nav aria-label="Legal"><a href="documente/Termeni-si-Conditii.pdf" download>Termeni și condiții</a><a href="documente/Procedura-Date-Personale-Extras.pdf" download>Protecția datelor (GDPR)</a></nav>
-      <div class="anpc"><a href="https://anpc.ro/ce-este-sal/" target="_blank" rel="noopener"><img src="img/anpc-sal.png" alt="ANPC – Soluționarea alternativă a litigiilor (SAL)" width="230" height="58"></a><a href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home.chooseLanguage" target="_blank" rel="noopener"><img src="img/anpc-sol.png" alt="Soluționarea online a litigiilor (SOL)" width="230" height="58"></a></div>
+      <nav aria-label="Legal"><a href="documente/Termeni-si-Conditii.pdf" download>Termeni și condiții</a><a href="documente/Procedura-Date-Personale-Extras.pdf" download>Protecția datelor (GDPR)</a><a href="https://www.anpc.ro" target="_blank" rel="noopener">ANPC</a></nav>
+      <div class="anpc"><a href="https://reclamatiisal.anpc.ro" target="_blank" rel="noopener"><img src="img/anpc-sal.png" alt="ANPC – Soluționarea alternativă a litigiilor (SAL)" width="250" height="50"></a></div>
     </div>
     <div class="semn"><span>Concept &amp; realizare</span> <a href="https://ccdigital.studio" target="_blank" rel="noopener">CC digital studio</a></div>
   </div>
