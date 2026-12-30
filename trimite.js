@@ -16,7 +16,6 @@ window.trimiteFormular = (form, stare, mesajOk) => {
     clearTimeout(ceas);
     if (raspuns.ok) {
       form.reset();
-      const sterge = document.getElementById('sig-clear'); if (sterge) sterge.click();
       arata(mesajOk, true);
     } else {
       const motiv = raspuns.mesaj || 'Mesajul nu a putut fi trimis.';

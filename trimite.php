@@ -43,7 +43,7 @@ if ($formular === 'contact-form') {
     $cerute = ['Nume', 'Prenume', 'Telefon', 'email', 'Subiect', 'Mesaj', 'Acord_date_personale'];
     $subiect = 'Mesaj de pe site: ' . camp('Subiect');
 } elseif ($formular === 'cerere-form') {
-    $cerute = ['Nume_și_prenume', 'Telefon', 'Suma_solicitată_(lei)', 'Acord_date_personale'];
+    $cerute = ['Nume_și_prenume', 'Telefon', 'email', 'Suma_solicitată_(lei)', 'Acord_date_personale'];
     $subiect = 'Cerere de împrumut de pe site: ' . camp('Nume_și_prenume');
 } else raspuns(400, false, 'Formular necunoscut.');
 foreach ($cerute as $c) if (camp($c) === '') raspuns(422, false, 'Vă rugăm să completați toate câmpurile obligatorii.');
@@ -97,7 +97,10 @@ if ($atasament) {
     $corp .= "--$sep\r\nContent-Type: {$atasament[1]}; name=\"{$atasament[0]}\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"{$atasament[0]}\"\r\n\r\n" . chunk_split(base64_encode($atasament[2])) . "\r\n";
 }
 $corp .= "--$sep--\r\n";
-$antete = 'From: ' . antet('Site C.A.R. ROMAN') . ' <' . DE_LA . ">\r\n";
+// la "De la" apare numele celui care a completat formularul; adresa ramane a site-ului (altfel mesajul ar fi respins ca fals)
+$expeditor = rand1($formular === 'contact-form' ? camp('Prenume') . ' ' . camp('Nume') : camp('Nume_și_prenume'));
+while (strlen($expeditor) > 45) $expeditor = rtrim(preg_replace('/.$/us', '', $expeditor)); // incape intr-o singura bucata
+$antete = 'From: ' . antet($expeditor) . ' <' . DE_LA . ">\r\n";
 if ($email !== '') $antete .= "Reply-To: $email\r\n";
 $antete .= "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$sep\"";
 $subiect = rand1($subiect);
@@ -110,4 +113,14 @@ if (!function_exists('mail') || !@mail(CATRE, $subiect, $corp, $antete, '-f' . D
     error_log('C.A.R. ROMAN: formularul nu a putut fi trimis prin mail()');
     raspuns(500, false, 'Mesajul nu a putut fi trimis.');
 }
+
+// confirmarea pentru cel care a completat formularul: text fix, fara datele din formular (adresa ar putea fi gresita)
+$confirmare = $formular === 'cerere-form'
+    ? ['Am primit cererea dumneavoastră de împrumut', "Am primit cererea dumneavoastră de împrumut. Un angajat C.A.R. ROMAN Brașov vă va contacta telefonic pentru pașii următori.\n\nAceasta este o confirmare de primire, nu o aprobare a împrumutului."]
+    : ['Am primit mesajul dumneavoastră', 'Am primit mesajul dumneavoastră. Un angajat C.A.R. ROMAN Brașov vă va răspunde.'];
+preg_match_all('/.{1,20}/us', $confirmare[0], $b);
+$trimisa = @mail($email, implode("\r\n ", array_map('antet', $b[0])),
+    chunk_split(base64_encode("Bună ziua,\n\n" . $confirmare[1] . "\n\nPentru întrebări: 0728 872 859\n")),
+    'From: ' . antet('C.A.R. ROMAN Brașov') . ' <' . DE_LA . ">\r\nReply-To: " . CATRE . "\r\nAuto-Submitted: auto-replied\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64", '-f' . DE_LA);
+if (!$trimisa) error_log('C.A.R. ROMAN: confirmarea nu a putut fi trimisa'); // mesajul a ajuns la asociatie, deci formularul ramane trimis
 raspuns(200, true, 'Trimis.');
